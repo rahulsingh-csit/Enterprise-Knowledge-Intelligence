@@ -39,7 +39,7 @@ EMBEDDING_MODEL=models/gemini-embedding-001
 ```powershell
 streamlit run app.py
 ```
-Open the local URL printed in the terminal (usually http://localhost:8501). Upload documents, click **Process documents**, then ask questions.
+Open the local URL printed in the terminal (usually https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/). Upload documents, click **Process documents**, then ask questions.
 
 ## Retrieval smoke test
 After indexing documents:
