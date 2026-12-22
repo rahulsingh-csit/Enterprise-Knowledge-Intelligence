@@ -1,0 +1,9 @@
+.env*
+.git
+venv
+.venv
+faiss_index
+__pycache__
+.streamlit/secrets.toml
+*.pkl
+*.faiss

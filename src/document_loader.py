@@ -1,41 +1,51 @@
+"""Extract text without saving or loading untrusted serialized files."""
+from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
-import tempfile
-from typing import Iterable
-from langchain_community.document_loaders import PyPDFLoader, TextLoader, Docx2txtLoader
-from langchain_core.documents import Document
+from src.config import MAX_UPLOAD_BYTES
 
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
 
-def load_one_file(path: str | Path) -> list[Document]:
-    path = Path(path)
-    suffix = path.suffix.lower()
+@dataclass
+class Document:
+    page_content: str
+    metadata: dict
+
+def read_document(name, data):
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise ValueError("Each document must be at most 10 MB.")
+    name = Path(name).name
+    suffix = Path(name).suffix.lower()
     if suffix == ".pdf":
-        docs = PyPDFLoader(str(path)).load()
+        from pypdf import PdfReader
+        reader = PdfReader(BytesIO(data))
+        if len(reader.pages) > 200:
+            raise ValueError("PDF must contain at most 200 pages.")
+        pages = [p.extract_text() or "" for p in reader.pages]
     elif suffix == ".docx":
-        docs = Docx2txtLoader(str(path)).load()
+        from docx import Document as WordDocument
+        word = WordDocument(BytesIO(data))
+        pages = ["\n".join([p.text for p in word.paragraphs] + [
+            "\n".join(" | ".join(c.text for c in row.cells) for row in t.rows)
+            for t in word.tables
+        ])]
     elif suffix in {".txt", ".md"}:
-        docs = TextLoader(str(path), encoding="utf-8").load()
+        pages = [data.decode("utf-8-sig")]
     else:
-        raise ValueError(f"Unsupported file type: {suffix}")
+        raise ValueError("Unsupported document type.")
+    return [Document(text.strip(), {"source": name, "page": i})
+            for i, text in enumerate(pages, 1) if text.strip()]
 
-    cleaned = []
-    for page_num, doc in enumerate(docs, start=1):
-        content = " ".join(doc.page_content.split())
-        if content:
-            metadata = dict(doc.metadata)
-            metadata["source"] = path.name
-            metadata.setdefault("page", page_num)
-            cleaned.append(Document(page_content=content, metadata=metadata))
-    return cleaned
+def load_uploaded_files(files):
+    if len(files) > 10:
+        raise ValueError("Upload at most 10 documents.")
+    docs = []
+    for f in files:
+        docs.extend(read_document(f.name, f.getvalue()))
+    if not docs:
+        raise ValueError("No readable text found. Scanned PDFs require OCR, not included.")
+    return docs
 
-def load_uploaded_files(uploaded_files: Iterable) -> list[Document]:
-    all_docs = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for uploaded in uploaded_files:
-            suffix = Path(uploaded.name).suffix.lower()
-            if suffix not in SUPPORTED_EXTENSIONS:
-                continue
-            target = Path(tmp) / Path(uploaded.name).name
-            target.write_bytes(uploaded.getvalue())
-            all_docs.extend(load_one_file(target))
-    return all_docs
+def load_one_file(path):
+    path = Path(path)
+    return read_document(path.name, path.read_bytes())

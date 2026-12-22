@@ -1,0 +1,11 @@
+ClaimID,ClaimDate,Region,Product,ClaimAmount,ClaimStatus,ReviewRequired
+101,2026-01-05,North,Mobile,25000,Approved,No
+102,2026-01-16,South,Appliance,45000,Pending,No
+103,2026-02-04,East,Mobile,35000,Approved,No
+104,2026-02-19,West,Appliance,60000,Rejected,Yes
+105,2026-03-02,North,Appliance,55000,Approved,Yes
+106,2026-03-07,South,Mobile,30000,Pending,No
+107,2026-03-21,East,Appliance,75000,Approved,Yes
+108,2026-04-01,West,Mobile,40000,Rejected,No
+109,2026-04-08,North,Appliance,90000,Approved,Yes
+110,2026-04-18,South,Mobile,50000,Pending,No

@@ -1,0 +1,42 @@
+[server]
+maxUploadSize = 10
+headless = true
+
+[theme]
+font = "sans serif"
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true
+
+# These are native Streamlit themes. Switch between them in the app menu
+# (three dots, upper right) -> Settings / Theme. They recolor every native widget.
+[theme.light]
+primaryColor = "#6D28D9"
+backgroundColor = "#F8FAFF"
+secondaryBackgroundColor = "#EEF2FA"
+textColor = "#17223D"
+borderColor = "#D9E1F1"
+dataframeHeaderBackgroundColor = "#E7ECF7"
+chartCategoricalColors = ["#6D28D9", "#2563EB", "#0D9488", "#EA580C", "#DB2777", "#0284C7", "#D97706", "#059669", "#9333EA", "#64748B"]
+
+[theme.light.sidebar]
+backgroundColor = "#F0F3FC"
+secondaryBackgroundColor = "#E5EAF7"
+textColor = "#17223D"
+borderColor = "#D8DFF0"
+
+[theme.dark]
+primaryColor = "#A78BFA"
+backgroundColor = "#0C1323"
+secondaryBackgroundColor = "#152037"
+textColor = "#E7ECF9"
+borderColor = "#2C3955"
+dataframeHeaderBackgroundColor = "#1C2942"
+chartCategoricalColors = ["#A78BFA", "#60A5FA", "#2DD4BF", "#FB923C", "#F472B6", "#38BDF8", "#FBBF24", "#34D399", "#C084FC", "#94A3B8"]
+
+[theme.dark.sidebar]
+backgroundColor = "#101A2C"
+secondaryBackgroundColor = "#1B2942"
+textColor = "#E7ECF9"
+borderColor = "#2C3955"

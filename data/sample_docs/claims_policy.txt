@@ -1,0 +1,10 @@
+NORTHSTAR PROTECTION — FICTIONAL DEMONSTRATION POLICY
+This policy and all claims in the demo are synthetic; they are not Assurant data.
+
+Claims submission: Customers should submit a claim within 30 calendar days of the incident. The claims team requires proof of purchase, incident description, and policy number.
+
+Review workflow: Standard claims are reviewed within five business days after complete documents are received. Missing documentation moves a claim to Pending. Pending claims should be checked weekly. Approved claims are paid after verification; rejected claims receive a written explanation.
+
+Risk review: A claim exceeding INR 50,000 must receive manual review before approval. The threshold is a review flag, not proof of fraud. The review team must verify supporting documentation before making any decision.
+
+Reporting: Operations tracks monthly submitted claim volume, total claim amount, approval rate, pending claims, and regional differences. Amounts in the sample dataset are expressed in Indian rupees (INR).

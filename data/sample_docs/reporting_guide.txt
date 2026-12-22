@@ -1,0 +1,2 @@
+NORTHSTAR PROTECTION — FICTIONAL ANALYTICS GUIDE
+The operations team reports at the beginning of each calendar month. Reports separate mobile and appliance products, show regional volume, and distinguish Approved, Rejected and Pending statuses. Do not confuse number of records with monetary claim totals. No customer names or account numbers belong in shared demo data.

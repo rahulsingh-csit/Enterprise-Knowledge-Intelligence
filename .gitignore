@@ -8,3 +8,9 @@ __pycache__/
 faiss_index/
 uploads/
 .pytest_cache/
+*.pkl
+*.faiss
+.env.*
+!.env.example
+evaluation_results.csv
+.coverage
