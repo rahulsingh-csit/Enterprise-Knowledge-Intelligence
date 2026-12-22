@@ -4,9 +4,11 @@
 
 Enterprise Knowledge Intelligence is an interactive AI and analytics workspace that brings unstructured documents and structured business data together. It helps users retrieve evidence from documents, explore spreadsheets, generate SQL from natural-language questions, visualize results, and combine policy evidence with data-driven insights.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/)
+## Live application
 
-**[Launch the live application](https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/)** | [Explore the source code](https://github.com/rahulsingh-csit/Enterprise-Knowledge-Intelligence)
+https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/
+
+**Source code:** https://github.com/rahulsingh-csit/Enterprise-Knowledge-Intelligence
 
 > **Deployment:** Streamlit Community Cloud · **Version:** 2.0
 >
@@ -100,7 +102,7 @@ The LangGraph workflow is bounded: router → document retrieval and/or SQL anal
 
 ## Try the live insurance demo
 
-1. Open the [deployed application](https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/).
+1. Open the deployed application: https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/
 2. Select **Load insurance demo** in the sidebar. It loads 10 fictional claims and four indexed document chunks with local retrieval, without API calls.
 3. To test without consuming Gemini quota, switch **Enable Gemini AI** off.
 4. Go to **Data Analytics → SQL editor** and run the included example queries.
@@ -269,7 +271,7 @@ GitHub Actions is configured to install dependencies, run unit/integration tests
 
 ## Deployment
 
-**Current live deployment:** [Streamlit Community Cloud](https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/)
+**Current live deployment (Streamlit Community Cloud):** https://enterprise-knowledge-intelligence-dnyspiwpgmsxbfbrjjnmz7.streamlit.app/
 
 To deploy your own instance:
 
